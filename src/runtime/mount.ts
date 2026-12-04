@@ -129,11 +129,34 @@ export function createFileManager(container: HTMLElement, initialOptions: FileMa
             mountFresh(currentOptions, keep);
         },
         setIconSet(iconSet: IconSetName | string): void {
-            currentOptions = { ...currentOptions, iconSet };
-            if (controller) {
-                controller.iconSetNameValue = String(iconSet);
-                controller.applyClientView();
-                controller.renderSidebarTree(false);
+            const nextSet = String(iconSet || 'classic').trim() || 'classic';
+            currentOptions = { ...currentOptions, iconSet: nextSet };
+            if (!controller) return;
+            const ctrl = controller;
+            ctrl.iconSetNameValue = nextSet;
+            if (ctrl._jsonValueOverrides) {
+                delete ctrl._jsonValueOverrides.iconSetValue;
+            }
+            if (ctrl._jsonValueCache) {
+                delete ctrl._jsonValueCache.iconSetValue;
+            }
+            ctrl.syncSharedAssetCache();
+            ctrl._folderSvgCache?.clear();
+            ctrl._fileTypeSvgCache?.clear();
+
+            const rerender = (): void => {
+                if (controller !== ctrl) return;
+                ctrl._folderSvgCache?.clear();
+                ctrl._fileTypeSvgCache?.clear();
+                ctrl.applyClientView();
+                ctrl.renderSidebarTree(false);
+                ctrl.renderInspector?.();
+            };
+
+            if (nextSet !== 'classic') {
+                void ctrl.ensureBuiltinIconsLoaded().then(rerender);
+            } else {
+                rerender();
             }
         },
         getSelected(): SelectedFile[] {

@@ -7,15 +7,22 @@ declare module '*/engine/controllers/browser_controller.js' {
         iconSetNameValue: string;
         colorSchemeValue: string;
         selectedMap: Map<string, Record<string, unknown>>;
+        _jsonValueOverrides?: Record<string, unknown>;
+        _jsonValueCache?: Record<string, unknown>;
+        _folderSvgCache?: Map<string, string> | null;
+        _fileTypeSvgCache?: Map<string, string> | null;
         constructor(element: HTMLElement, identifier: string, fetchImpl?: FetchLike);
         mount(): this;
         unmount(): void;
+        syncSharedAssetCache(): void;
+        ensureBuiltinIconsLoaded(): Promise<unknown>;
         navigateTo(targetPath: string, targetVolume?: string, forceReload?: boolean, options?: Record<string, unknown>): Promise<void>;
         refreshCurrent(): Promise<void>;
         refreshDirectoryAndTree(opts?: Record<string, unknown>): Promise<void>;
         refreshFullTree(force?: boolean, serverRefresh?: boolean, allowHidden?: boolean): Promise<void>;
         applyClientView(): void;
         renderSidebarTree(scrollIntoView?: boolean, options?: Record<string, unknown>): void;
+        renderInspector?(): void;
     }
 }
 
