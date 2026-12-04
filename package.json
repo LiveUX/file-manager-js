@@ -1,0 +1,105 @@
+{
+  "name": "@liveux/file-manager",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript File Manager & Digital Asset Manager (DAM) for Vanilla HTML, Vite, React, Next.js, Vue, Svelte, and Web Components — 9 themes, 6 SVG icon sets, 12 languages (RTL), 9 WYSIWYG editors, pluggable HTTP/IndexedDB/Node transports.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://liveux.github.io/file-manager-playground/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LiveUX/file-manager-js.git"
+  },
+  "keywords": [
+    "file-manager",
+    "media-manager",
+    "dam",
+    "typescript",
+    "react",
+    "nextjs",
+    "vite",
+    "web-components",
+    "s3",
+    "tinymce",
+    "ckeditor",
+    "tiptap",
+    "tailwind",
+    "shadcn",
+    "rtl"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.cjs"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.mjs",
+      "require": "./dist/next/index.cjs"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.cjs"
+    },
+    "./elements": {
+      "types": "./dist/elements/index.d.ts",
+      "import": "./dist/elements/index.mjs",
+      "require": "./dist/elements/index.cjs"
+    },
+    "./editors": {
+      "types": "./dist/editors/index.d.ts",
+      "import": "./dist/editors/index.mjs",
+      "require": "./dist/editors/index.cjs"
+    },
+    "./styles/core.css": "./dist/styles/core.css",
+    "./styles/browser.css": "./dist/styles/browser.css",
+    "./styles/browser-overlays.css": "./dist/styles/browser-overlays.css",
+    "./styles/dialog.css": "./dist/styles/dialog.css",
+    "./styles/picker.css": "./dist/styles/picker.css",
+    "./styles/picker-gallery.css": "./dist/styles/picker-gallery.css",
+    "./styles/themes/*": "./dist/styles/themes/*",
+    "./i18n/*": "./dist/i18n/*",
+    "./browser": "./dist/browser/liveux-file-manager.global.js"
+  },
+  "files": [
+    "dist/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "next": ">=14.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true },
+    "next": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "typescript": "^5.8.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "qa": "npm run typecheck && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
